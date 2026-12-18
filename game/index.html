@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunfall Duel — Cards of the Four Skies</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="app">
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen">
+    <div class="title-sun" aria-hidden="true"></div>
+    <p class="title-kicker">CARDS OF THE FOUR SKIES</p>
+    <h1 class="title-name">SUNFALL DUEL</h1>
+    <p class="title-tag">An open-hand card duel. Read the rival's hand, chain the skies, out-think the AI.</p>
+
+    <div id="title-fan" class="title-fan" aria-hidden="true"></div>
+
+    <div class="title-columns">
+      <div class="feature-checklist" id="feature-checklist">
+        <h2>✓ What's in the duel</h2>
+        <ul>
+          <li><b>Open hands</b> — rival's cards &amp; intent face-up: read and counter</li>
+          <li><b>Thinking AI</b> — it guards your big strikes, heals, hunts lethal</li>
+          <li><b>Resonance combos</b> — chain one suit for +3 power a card</li>
+          <li><b>Sky Chain</b> — Sun→Leaf→Wave→Moon refunds energy</li>
+          <li><b>5-rung ladder</b> — kite-mender to the Gilded Storm</li>
+          <li><b>Keys 1–7 + mouse</b> · sound · pause · instant rematch</li>
+        </ul>
+      </div>
+      <div class="title-side">
+        <div class="ladder-preview" id="ladder-preview"></div>
+        <div class="title-buttons">
+          <button id="btn-start" class="btn btn-big btn-coral">▶ &nbsp;START DUEL</button>
+          <button id="btn-how" class="btn btn-big btn-teal">? &nbsp;HOW TO PLAY</button>
+        </div>
+        <p class="title-best" id="title-best"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BATTLE TABLE ============ -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="ladder-strip"></header>
+
+    <div id="rival-zone" class="fighter-zone">
+      <div class="fighter-plate" id="rival-plate"></div>
+      <div class="hand-row hand-rival" id="rival-hand"></div>
+      <div class="pile-counts" id="rival-piles"></div>
+    </div>
+
+    <div id="arena">
+      <div id="intent-chip" class="intent-chip"></div>
+      <div id="arena-center">
+        <div id="turn-banner">YOUR TURN</div>
+        <div id="chain-meter"></div>
+      </div>
+      <div id="log-panel"><h3>DUEL LOG</h3><ol id="log-list"></ol>
+        <div id="combo-tips">
+          <b>✦ RESONANCE</b> same suit twice = +3 power<br>
+          <b>↻ SKY CHAIN</b> Sun→Leaf→Wave→Moon = +1⚡<br>
+          <b>👁 INTENT</b> guard the rival's next card
+        </div>
+      </div>
+      <div id="fx-layer" aria-hidden="true"></div>
+    </div>
+
+    <div id="player-zone" class="fighter-zone">
+      <div class="fighter-plate" id="player-plate"></div>
+      <div class="hand-row hand-player" id="player-hand"></div>
+      <div class="pile-counts" id="player-piles"></div>
+    </div>
+
+    <footer id="battle-controls">
+      <div id="energy-gems" title="Energy"></div>
+      <div id="hint-line">Click a card or press 1–7 to play it</div>
+      <div class="control-buttons">
+        <button id="btn-help" class="btn btn-small">? Help (H)</button>
+        <button id="btn-mute" class="btn btn-small">♫ Sound (M)</button>
+        <button id="btn-pause" class="btn btn-small">❚❚ Pause (P)</button>
+        <button id="btn-end-turn" class="btn btn-coral">END TURN ⏎</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="toast" class="hidden"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
